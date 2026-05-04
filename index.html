@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialPulse - Social Media Analytics</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon bg-gradient">
+                        <i class="ph-fill ph-pulse text-white"></i>
+                    </div>
+                    <span class="logo-text">SocialPulse</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-label">Analytics</div>
+                <a href="#" class="nav-item active" data-target="overview">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-target="audience">
+                    <i class="ph ph-users"></i>
+                    <span>Audience</span>
+                </a>
+                <a href="#" class="nav-item" data-target="competitors">
+                    <i class="ph ph-crosshair"></i>
+                    <span>Competitors</span>
+                    <span class="nav-badge bg-primary">New</span>
+                </a>
+                <a href="#" class="nav-item" data-target="content">
+                    <i class="ph ph-image"></i>
+                    <span>Content</span>
+                </a>
+                
+                <div class="nav-label mt-2">Preferences</div>
+                <a href="#" class="nav-item" data-target="settings">
+                    <i class="ph ph-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User" class="avatar">
+                    <div class="user-details">
+                        <span class="user-name">@janedesigns</span>
+                        <span class="user-role">Instagram</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="nav-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="ph ph-list"></i>
+                    </button>
+                    <div class="account-selector">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Profile" class="avatar-small">
+                        <span class="font-medium">Jane Doe Design</span>
+                        <i class="ph ph-caret-down text-tertiary"></i>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                        <i class="ph ph-moon" id="themeIcon"></i>
+                    </button>
+                    <div class="dropdown" id="notificationsDropdown">
+                        <button class="icon-btn">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge"></span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-header">Notifications</div>
+                            <div class="dropdown-item">
+                                <div class="notif-icon bg-primary-light text-primary"><i class="ph ph-trend-up"></i></div>
+                                <div>
+                                    <div class="notif-title">Follower milestone!</div>
+                                    <div class="notif-time">You hit 125k followers</div>
+                                </div>
+                            </div>
+                            <div class="dropdown-item">
+                                <div class="notif-icon bg-orange-light text-orange"><i class="ph ph-fire"></i></div>
+                                <div>
+                                    <div class="notif-title">Your post is trending</div>
+                                    <div class="notif-time">2 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Areas -->
+            <div class="page-container">
+                
+                <!-- 1. Overview -->
+                <section id="overview" class="page-section active">
+                    <div class="page-header">
+                        <div>
+                            <h1>Account Overview</h1>
+                            <p>Here is how your social media presence is performing.</p>
+                        </div>
+                        <div class="filters">
+                            <select class="select-input">
+                                <option>Last 30 Days</option>
+                                <option>Last 7 Days</option>
+                                <option>This Month</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Followers</span>
+                                <div class="stat-icon bg-primary-light"><i class="ph ph-users text-primary"></i></div>
+                            </div>
+                            <div class="stat-value">124.5K</div>
+                            <div class="stat-change positive"><i class="ph ph-trend-up"></i> +2.4K vs last month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Engagement Rate</span>
+                                <div class="stat-icon bg-orange-light"><i class="ph ph-heart text-orange"></i></div>
+                            </div>
+                            <div class="stat-value">5.8%</div>
+                            <div class="stat-change positive"><i class="ph ph-trend-up"></i> +0.5% vs last month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Reach</span>
+                                <div class="stat-icon bg-blue-light"><i class="ph ph-eye text-blue"></i></div>
+                            </div>
+                            <div class="stat-value">1.2M</div>
+                            <div class="stat-change positive"><i class="ph ph-trend-up"></i> +12% vs last month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Profile Visits</span>
+                                <div class="stat-icon bg-purple-light"><i class="ph ph-cursor-click text-purple"></i></div>
+                            </div>
+                            <div class="stat-value">45.2K</div>
+                            <div class="stat-change negative"><i class="ph ph-trend-down"></i> -3% vs last month</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="chart-card span-2">
+                            <div class="card-header flex-between">
+                                <h2>Follower Growth</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="growthChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="list-card">
+                            <div class="card-header flex-between">
+                                <h2>Top Performing Posts</h2>
+                                <button class="btn btn-text text-primary" onclick="document.querySelector('[data-target=\'content\']').click()">View All</button>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="activity-list">
+                                    <li class="activity-item">
+                                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=80&q=80" alt="Post" class="post-thumb">
+                                        <div class="activity-content w-full">
+                                            <div class="flex-between">
+                                                <p class="font-medium">Design Workspace Setup</p>
+                                                <span class="text-orange font-bold">12.4K ♥</span>
+                                            </div>
+                                            <span class="activity-time">Engagement: 8.2%</span>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=80&q=80" alt="Post" class="post-thumb">
+                                        <div class="activity-content w-full">
+                                            <div class="flex-between">
+                                                <p class="font-medium">UI UX Tips for 2026</p>
+                                                <span class="text-orange font-bold">9.1K ♥</span>
+                                            </div>
+                                            <span class="activity-time">Engagement: 7.5%</span>
+                                        </div>
+                                    </li>
+                                    <li class="activity-item">
+                                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=80&q=80" alt="Post" class="post-thumb">
+                                        <div class="activity-content w-full">
+                                            <div class="flex-between">
+                                                <p class="font-medium">Color Palette Inspiration</p>
+                                                <span class="text-orange font-bold">8.5K ♥</span>
+                                            </div>
+                                            <span class="activity-time">Engagement: 6.9%</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Audience -->
+                <section id="audience" class="page-section">
+                    <div class="page-header">
+                        <div>
+                            <h1>Audience Insights</h1>
+                            <p>Understand who follows you and when they are active.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Audience Growth Line Chart -->
+                    <div class="dashboard-grid" style="margin-bottom:2rem;">
+                        <div class="chart-card span-2">
+                            <div class="card-header flex-between">
+                                <h2>Follower Growth &amp; Unfollows</h2>
+                                <span class="text-tertiary" style="font-size:.8rem; font-weight:600;">Last 10 Months</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="audienceGrowthChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h2>Demographics</h2>
+                            </div>
+                            <div class="card-body flex-center">
+                                <div class="chart-container" style="height: 300px;">
+                                    <canvas id="audienceDemographicsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-card span-2">
+                            <div class="card-header">
+                                <h2>Follower Active Times</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="heatmap-placeholder">
+                                    <div class="heatmap-grid">
+                                        <div class="hm-col">
+                                            <span class="hm-day">Mon</span>
+                                            <div class="hm-block bg-primary-10"></div>
+                                            <div class="hm-block bg-primary-20"></div>
+                                            <div class="hm-block bg-primary-50"></div>
+                                            <div class="hm-block bg-primary-80"></div>
+                                            <div class="hm-block bg-primary-100"></div>
+                                            <div class="hm-block bg-primary-60"></div>
+                                        </div>
+                                        <div class="hm-col">
+                                            <span class="hm-day">Tue</span>
+                                            <div class="hm-block bg-primary-20"></div>
+                                            <div class="hm-block bg-primary-40"></div>
+                                            <div class="hm-block bg-primary-70"></div>
+                                            <div class="hm-block bg-primary-100"></div>
+                                            <div class="hm-block bg-primary-80"></div>
+                                            <div class="hm-block bg-primary-30"></div>
+                                        </div>
+                                        <div class="hm-col">
+                                            <span class="hm-day">Wed</span>
+                                            <div class="hm-block bg-primary-10"></div>
+                                            <div class="hm-block bg-primary-50"></div>
+                                            <div class="hm-block bg-primary-90"></div>
+                                            <div class="hm-block bg-primary-100"></div>
+                                            <div class="hm-block bg-primary-90"></div>
+                                            <div class="hm-block bg-primary-40"></div>
+                                        </div>
+                                        <div class="hm-col">
+                                            <span class="hm-day">Thu</span>
+                                            <div class="hm-block bg-primary-30"></div>
+                                            <div class="hm-block bg-primary-60"></div>
+                                            <div class="hm-block bg-primary-80"></div>
+                                            <div class="hm-block bg-primary-100"></div>
+                                            <div class="hm-block bg-primary-70"></div>
+                                            <div class="hm-block bg-primary-20"></div>
+                                        </div>
+                                        <div class="hm-col">
+                                            <span class="hm-day">Fri</span>
+                                            <div class="hm-block bg-primary-40"></div>
+                                            <div class="hm-block bg-primary-70"></div>
+                                            <div class="hm-block bg-primary-90"></div>
+                                            <div class="hm-block bg-primary-80"></div>
+                                            <div class="hm-block bg-primary-50"></div>
+                                            <div class="hm-block bg-primary-30"></div>
+                                        </div>
+                                        <div class="hm-col">
+                                            <span class="hm-day">Sat</span>
+                                            <div class="hm-block bg-primary-60"></div>
+                                            <div class="hm-block bg-primary-80"></div>
+                                            <div class="hm-block bg-primary-100"></div>
+                                            <div class="hm-block bg-primary-90"></div>
+                                            <div class="hm-block bg-primary-60"></div>
+                                            <div class="hm-block bg-primary-40"></div>
+                                        </div>
+                                        <div class="hm-col">
+                                            <span class="hm-day">Sun</span>
+                                            <div class="hm-block bg-primary-50"></div>
+                                            <div class="hm-block bg-primary-70"></div>
+                                            <div class="hm-block bg-primary-90"></div>
+                                            <div class="hm-block bg-primary-100"></div>
+                                            <div class="hm-block bg-primary-80"></div>
+                                            <div class="hm-block bg-primary-50"></div>
+                                        </div>
+                                    </div>
+                                    <div class="hm-labels-y">
+                                        <span>6am</span>
+                                        <span>10am</span>
+                                        <span>2pm</span>
+                                        <span>6pm</span>
+                                        <span>10pm</span>
+                                        <span>2am</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Competitors -->
+                <section id="competitors" class="page-section">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1>Competitor Analysis</h1>
+                            <p>See how you stack up against other accounts in your niche.</p>
+                        </div>
+                        <button class="btn btn-primary" id="addCompetitorBtn">
+                            <i class="ph ph-plus"></i> Add Competitor
+                        </button>
+                    </div>
+
+                    <div class="competitor-grid">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h2>Performance Radar</h2>
+                            </div>
+                            <div class="card-body flex-center">
+                                <div class="chart-container" style="height: 350px;">
+                                    <canvas id="competitorRadarChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Benchmarking Table</h2>
+                            </div>
+                            <div class="table-container no-border">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Account</th>
+                                            <th>Followers</th>
+                                            <th>Growth Rate</th>
+                                            <th>Avg. Likes</th>
+                                            <th>Engagement</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="highlight-row">
+                                            <td>
+                                                <div class="user-info-table">
+                                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="You">
+                                                    <div class="font-bold text-primary">@janedesigns (You)</div>
+                                                </div>
+                                            </td>
+                                            <td class="font-bold">124.5K</td>
+                                            <td class="text-green font-medium">+4.2%</td>
+                                            <td class="font-medium">5.2K</td>
+                                            <td><span class="badge-status bg-primary-light text-primary">5.8%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="user-info-table">
+                                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Competitor 1">
+                                                    <div class="font-medium">@uiux.mastery</div>
+                                                </div>
+                                            </td>
+                                            <td>890K</td>
+                                            <td class="text-orange font-medium">+1.1%</td>
+                                            <td>12K</td>
+                                            <td><span class="badge-status bg-border text-secondary">1.4%</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="user-info-table">
+                                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Competitor 2">
+                                                    <div class="font-medium">@design.daily</div>
+                                                </div>
+                                            </td>
+                                            <td>50K</td>
+                                            <td class="text-green font-medium">+12.5%</td>
+                                            <td>3.5K</td>
+                                            <td><span class="badge-status bg-green-light text-green">7.4%</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Content -->
+                <section id="content" class="page-section">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1>Content Performance</h1>
+                            <p>Analyze how your individual posts are resonating.</p>
+                        </div>
+                        <div class="search-bar border-input">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" placeholder="Search posts...">
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid" style="margin-bottom: 2rem;">
+                        <div class="chart-card span-2">
+                            <div class="card-header flex-between">
+                                <h2>Average Engagement by Content Type</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="contentEngagementChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="post-card">
+                            <div class="post-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80" alt="Post">
+                                <div class="post-type-icon"><i class="ph-fill ph-video-camera"></i></div>
+                            </div>
+                            <div class="post-stats">
+                                <div class="post-stat"><i class="ph-fill ph-heart text-orange"></i> 12.4K</div>
+                                <div class="post-stat"><i class="ph-fill ph-chat-circle text-blue"></i> 342</div>
+                                <div class="post-stat"><i class="ph-fill ph-bookmark-simple text-purple"></i> 1.2K</div>
+                            </div>
+                            <div class="post-meta">Posted on Oct 12 • Reach: 45K</div>
+                        </div>
+                        <div class="post-card">
+                            <div class="post-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=400&q=80" alt="Post">
+                                <div class="post-type-icon"><i class="ph-fill ph-images"></i></div>
+                            </div>
+                            <div class="post-stats">
+                                <div class="post-stat"><i class="ph-fill ph-heart text-orange"></i> 9.1K</div>
+                                <div class="post-stat"><i class="ph-fill ph-chat-circle text-blue"></i> 120</div>
+                                <div class="post-stat"><i class="ph-fill ph-bookmark-simple text-purple"></i> 890</div>
+                            </div>
+                            <div class="post-meta">Posted on Oct 10 • Reach: 32K</div>
+                        </div>
+                        <div class="post-card">
+                            <div class="post-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=400&q=80" alt="Post">
+                            </div>
+                            <div class="post-stats">
+                                <div class="post-stat"><i class="ph-fill ph-heart text-orange"></i> 8.5K</div>
+                                <div class="post-stat"><i class="ph-fill ph-chat-circle text-blue"></i> 95</div>
+                                <div class="post-stat"><i class="ph-fill ph-bookmark-simple text-purple"></i> 450</div>
+                            </div>
+                            <div class="post-meta">Posted on Oct 08 • Reach: 28K</div>
+                        </div>
+                        <div class="post-card">
+                            <div class="post-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=400&q=80" alt="Post">
+                            </div>
+                            <div class="post-stats">
+                                <div class="post-stat"><i class="ph-fill ph-heart text-orange"></i> 5.2K</div>
+                                <div class="post-stat"><i class="ph-fill ph-chat-circle text-blue"></i> 45</div>
+                                <div class="post-stat"><i class="ph-fill ph-bookmark-simple text-purple"></i> 120</div>
+                            </div>
+                            <div class="post-meta">Posted on Oct 05 • Reach: 18K</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Settings -->
+                <section id="settings" class="page-section">
+                    <div class="page-header">
+                        <div>
+                            <h1>Settings</h1>
+                            <p>Manage your account preferences and app configurations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="settings-nav">
+                            <button class="settings-nav-item active" data-pane="settings-account">
+                                <i class="ph ph-user"></i> Account Profile
+                            </button>
+                            <button class="settings-nav-item" data-pane="settings-appearance">
+                                <i class="ph ph-palette"></i> Appearance
+                            </button>
+                            <button class="settings-nav-item" data-pane="settings-notifications">
+                                <i class="ph ph-bell-ringing"></i> Notifications
+                            </button>
+                        </div>
+                        <div class="settings-content">
+                            <!-- Account Pane -->
+                            <div id="settings-account" class="settings-pane active">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h2>Account Information</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group avatar-upload">
+                                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="avatar-large">
+                                            <div class="avatar-actions">
+                                                <button class="btn btn-outline">Change Avatar</button>
+                                                <button class="btn btn-text text-danger">Remove</button>
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label>Display Name</label>
+                                                <input type="text" class="input-field" value="Jane Doe Design">
+                                            </div>
+                                            <div class="form-group">
+                                                <label>Handle / Username</label>
+                                                <input type="text" class="input-field" value="@janedesigns">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Email Address</label>
+                                            <input type="email" class="input-field" value="jane@socialpulse.com">
+                                        </div>
+                                        <div class="form-actions mt-4 border-top pt-4">
+                                            <button class="btn btn-primary" onclick="alert('Account Settings Saved!')">Save Changes</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Appearance Pane -->
+                            <div id="settings-appearance" class="settings-pane" style="display: none;">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h2>Theme & UI Preferences</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="toggle-group">
+                                            <div class="toggle-info">
+                                                <div class="toggle-title">Dark Mode</div>
+                                                <div class="toggle-desc">Switch the app theme between light and dark mode</div>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="settingsThemeToggle">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notifications Pane -->
+                            <div id="settings-notifications" class="settings-pane" style="display: none;">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h2>Notification Alerts</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="toggle-group">
+                                            <div class="toggle-info">
+                                                <div class="toggle-title">Weekly Report Email</div>
+                                                <div class="toggle-desc">Receive a summary of your analytics every Monday</div>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" checked>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                        <div class="toggle-group">
+                                            <div class="toggle-info">
+                                                <div class="toggle-title">Competitor Alerts</div>
+                                                <div class="toggle-desc">Get notified when a competitor hits a milestone</div>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="addCompetitorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Track New Competitor</h2>
+                <button class="icon-btn modal-close" aria-label="Close modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Social Media Handle</label>
+                    <div class="search-bar border-input w-full" style="padding: 0.1rem 1rem;">
+                        <i class="ph ph-at"></i>
+                        <input type="text" class="input-field" placeholder="username" style="border:none; box-shadow:none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select class="select-input">
+                        <option>Instagram</option>
+                        <option>TikTok</option>
+                        <option>Twitter / X</option>
+                        <option>LinkedIn</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-close-btn">Cancel</button>
+                <button class="btn btn-primary" id="confirmAddCompetitor">Start Tracking</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
